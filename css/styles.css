@@ -1,0 +1,629 @@
+/* =====================================
+   1. CONFIGURACIÓN GENERAL
+===================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+
+    background-color: #f2f4f7;
+    color: #252525;
+
+    line-height: 1.6;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+    padding: 35px 24px;
+}
+
+h2 {
+    color: #174a70;
+    margin-bottom: 25px;
+}
+
+h3 {
+    color: #174a70;
+    margin-bottom: 12px;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+a {
+    color: #1769aa;
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+
+/* =====================================
+   2. CABECERA
+===================================== */
+
+header {
+    background-color: #174a70;
+    color: white;
+
+    padding: 25px 20px;
+
+    text-align: center;
+}
+
+.cabecera-contenido {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    color: white;
+    font-size: 30px;
+}
+
+
+/* =====================================
+   3. BOTÓN DEL TEMA
+===================================== */
+
+#btn-theme {
+    width: 48px;
+    height: 48px;
+
+    border: 2px solid white;
+    border-radius: 50%;
+
+    background-color: #ffffff;
+    color: #222222;
+
+    font-size: 23px;
+
+    cursor: pointer;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transition:
+        background-color 0.3s,
+        transform 0.3s;
+}
+
+#btn-theme:hover {
+    background-color: #e4eaf0;
+    transform: rotate(15deg);
+}
+
+#btn-theme:focus-visible {
+    outline: 3px solid #ffc857;
+    outline-offset: 4px;
+}
+
+
+/* =====================================
+   4. MENÚ DE NAVEGACIÓN
+===================================== */
+
+nav {
+    margin-top: 22px;
+}
+
+nav ul {
+    list-style: none;
+
+    display: flex;
+    justify-content: center;
+
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+
+    text-decoration: none;
+    font-weight: bold;
+
+    padding: 8px 12px;
+
+    border-radius: 5px;
+
+    transition: background-color 0.2s;
+}
+
+nav a:hover {
+    background-color: #28668f;
+}
+
+
+/* =====================================
+   5. SECCIÓN DE SERVICIOS
+===================================== */
+
+#serveis {
+    margin-bottom: 55px;
+}
+
+#serveis>h2 {
+    text-align: center;
+}
+
+.servicios-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 25px;
+}
+
+.servicio {
+    background-color: white;
+
+    border-radius: 10px;
+    overflow: hidden;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    display: flex;
+    flex-direction: column;
+
+    transition:
+        transform 0.3s,
+        background-color 0.3s;
+}
+
+.servicio:hover {
+    transform: translateY(-5px);
+}
+
+.servicio h3 {
+    padding: 20px 20px 0;
+}
+
+.servicio p {
+    padding: 0 20px;
+
+    flex: 1;
+}
+
+.servicio img {
+    display: block;
+
+    width: 100%;
+    height: 220px;
+
+    object-fit: cover;
+}
+
+
+/* =====================================
+   6. FORMULARIO DE SOLICITUD
+===================================== */
+
+#sollicitud {
+    max-width: 800px;
+
+    margin: 0 auto 40px;
+    padding: 30px;
+
+    background-color: white;
+
+    border-radius: 12px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+
+    transition: background-color 0.3s;
+}
+
+#sollicitud h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.texto-introduccion {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+
+/* Grupos de campos */
+
+.grupo-formulario {
+    display: flex;
+    flex-direction: column;
+
+    margin-bottom: 22px;
+}
+
+label {
+    display: inline-block;
+
+    margin-bottom: 7px;
+
+    font-weight: bold;
+}
+
+
+/* Campos de texto */
+
+input[type="text"],
+input[type="email"],
+input[type="date"],
+textarea {
+    width: 100%;
+
+    padding: 12px;
+
+    border: 2px solid #c9cdd2;
+    border-radius: 6px;
+
+    background-color: #ffffff;
+    color: #252525;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    transition:
+        border-color 0.2s,
+        background-color 0.3s,
+        color 0.3s;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="date"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: #1769aa;
+    box-shadow: 0 0 0 2px rgba(23, 105, 170, 0.12);
+}
+
+
+/* =====================================
+   7. ERRORES DE VALIDACIÓN
+===================================== */
+
+/* Clase que JavaScript añade a los campos incorrectos */
+
+.campo-error {
+    border-color: #dc2626 !important;
+    background-color: #fff5f5 !important;
+}
+
+.campo-error:focus {
+    border-color: #dc2626 !important;
+    box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.12);
+}
+
+/* Mensajes debajo de los campos */
+
+.mensaje-error {
+    display: block;
+
+    color: #dc2626;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    margin-top: 5px;
+}
+
+.mensaje-error:empty {
+    display: none;
+}
+
+
+/* =====================================
+   8. TIPO DE DISPOSITIVO
+===================================== */
+
+fieldset {
+    border: 1px solid #c9cdd2;
+    border-radius: 8px;
+
+    padding: 18px;
+    margin-bottom: 25px;
+}
+
+legend {
+    padding: 0 8px;
+    font-weight: bold;
+}
+
+.opciones-equipo {
+    display: flex;
+
+    flex-direction: column;
+    gap: 12px;
+}
+
+.opcion {
+    display: flex;
+
+    align-items: center;
+    gap: 10px;
+}
+
+.opcion input[type="radio"] {
+    width: 17px;
+    height: 17px;
+
+    cursor: pointer;
+}
+
+.opcion label {
+    margin-bottom: 0;
+    font-weight: normal;
+
+    cursor: pointer;
+}
+
+
+/* =====================================
+   9. BOTÓN DE ENVÍO
+===================================== */
+
+.contenedor-boton {
+    text-align: center;
+    margin-top: 25px;
+}
+
+#btn-enviar {
+    padding: 14px 28px;
+
+    border: none;
+    border-radius: 6px;
+
+    background-color: #174a70;
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s,
+        transform 0.2s;
+}
+
+#btn-enviar:hover {
+    background-color: #28668f;
+    transform: translateY(-2px);
+}
+
+#btn-enviar:focus-visible {
+    outline: 3px solid #e6a23c;
+    outline-offset: 3px;
+}
+
+
+/* =====================================
+   10. MENSAJES DEL FORMULARIO
+===================================== */
+
+#mensaje-resultado {
+    margin-top: 20px;
+
+    text-align: center;
+
+    font-weight: bold;
+}
+
+.mensaje-exito {
+    color: #218838;
+}
+
+.mensaje-fallo {
+    color: #dc2626;
+}
+
+
+/* =====================================
+   11. PIE DE PÁGINA
+===================================== */
+
+footer {
+    background-color: #174a70;
+    color: white;
+
+    text-align: center;
+
+    padding: 25px 20px;
+}
+
+footer p {
+    margin-bottom: 10px;
+}
+
+footer a {
+    color: #ffffff;
+}
+
+footer address {
+    margin-top: 15px;
+    font-style: normal;
+}
+
+
+/* =====================================
+   12. MODO OSCURO
+===================================== */
+
+/* JavaScript activa esta clase sobre el body */
+
+body.dark-mode {
+    background-color: #121820;
+    color: #e7edf3;
+}
+
+/* Títulos */
+
+body.dark-mode h2,
+body.dark-mode h3 {
+    color: #8ecbff;
+}
+
+/* Tarjetas de servicios */
+
+body.dark-mode .servicio {
+    background-color: #202b36;
+}
+
+/* Formulario */
+
+body.dark-mode #sollicitud {
+    background-color: #202b36;
+}
+
+/* Campos de entrada */
+
+body.dark-mode input[type="text"],
+body.dark-mode input[type="email"],
+body.dark-mode input[type="date"],
+body.dark-mode textarea {
+    background-color: #303c48;
+    color: #ffffff;
+
+    border-color: #667482;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+    color: #c1cbd5;
+}
+
+/* Foco de los campos */
+
+body.dark-mode input[type="text"]:focus,
+body.dark-mode input[type="email"]:focus,
+body.dark-mode input[type="date"]:focus,
+body.dark-mode textarea:focus {
+    border-color: #8ecbff;
+}
+
+/* Los errores siguen siendo rojos en modo oscuro */
+
+body.dark-mode .campo-error,
+body.dark-mode .campo-error:focus {
+    border-color: #ff4d4d !important;
+    background-color: #39272b !important;
+}
+
+/* Fieldset */
+
+body.dark-mode fieldset {
+    border-color: #667482;
+}
+
+/* Enlaces */
+
+body.dark-mode a {
+    color: #8ecbff;
+}
+
+body.dark-mode nav a,
+body.dark-mode footer a {
+    color: #ffffff;
+}
+
+/* Botón del tema */
+
+body.dark-mode #btn-theme {
+    background-color: #303c48;
+    color: #ffffff;
+    border-color: #8ecbff;
+}
+
+body.dark-mode #btn-theme:hover {
+    background-color: #435365;
+}
+
+/* Pie de página */
+
+body.dark-mode footer {
+    background-color: #0b1118;
+}
+
+
+/* =====================================
+   13. DISEÑO ADAPTABLE A MÓVILES
+===================================== */
+
+@media (max-width: 850px) {
+
+    .servicios-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .cabecera-contenido {
+        gap: 15px;
+    }
+
+    nav ul {
+        gap: 10px;
+    }
+
+    nav a {
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    main {
+        padding: 25px 15px;
+    }
+
+    .servicios-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #sollicitud {
+        padding: 20px;
+    }
+
+    .servicio img {
+        height: 200px;
+    }
+
+}

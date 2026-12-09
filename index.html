@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="author" content="Hadi">
+
+    <meta name="description"
+        content="Portal web para la gestión de servicios mecánicos y solicitud de asistencia técnica.">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="keywords" content="taller, mecánica, asistencia técnica, reparación, mantenimiento">
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- JavaScript: defer permite ejecutar el script cuando el DOM esté creado -->
+    <script src="js/main.js" defer></script>
+
+    <title>Portal Web - Taller de Asistencia Técnica</title>
+</head>
+
+<body>
+
+    <!-- =========================
+         CABECERA
+    ========================== -->
+
+    <header>
+        <div class="cabecera-contenido">
+
+            <h1>Taller de Asistencia Técnica</h1>
+
+            <!-- Botón para cambiar el tema -->
+            <button id="btn-theme" type="button" aria-label="Activar modo oscuro" title="Cambiar tema">
+
+                🌙
+
+            </button>
+
+        </div>
+
+        <!-- Menú de navegación -->
+        <nav>
+            <ul>
+                <li><a href="#serveis">Servicios</a></li>
+                <li><a href="#sollicitud">Solicitud</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+
+    <!-- =========================
+         CONTENIDO PRINCIPAL
+    ========================== -->
+
+    <main>
+
+        <!-- =========================
+             SECCIÓN DE SERVICIOS
+        ========================== -->
+
+        <section id="serveis">
+
+            <h2>Nuestros Servicios de Soporte Informático</h2>
+
+            <div class="servicios-grid">
+
+                <!-- Servicio 1 -->
+
+                <article class="servicio">
+
+                    <h3>Mantenimiento y Reparación de Hardware</h3>
+
+                    <p>
+                        Reparación de componentes electrónicos,
+                        soldadura de precisión y puesta a punto
+                        de equipos microinformáticos.
+                    </p>
+
+                    <img src="img/manteniment.jpg"
+                        alt="Mantenimiento de placa electrónica mediante soldador de precisión">
+
+                </article>
+
+
+                <!-- Servicio 2 -->
+
+                <article class="servicio">
+
+                    <h3>Instalación y Configuración de Redes</h3>
+
+                    <p>
+                        Cableado estructurado, organización de
+                        armarios rack, conmutadores y optimización
+                        de redes de datos.
+                    </p>
+
+                    <img src="img/xarxes.jpg" alt="Cableado de red amarillo conectado a un switch en un armario rack">
+
+                </article>
+
+
+                <!-- Servicio 3 -->
+
+                <article class="servicio">
+
+                    <h3>Seguridad Informática y Desinfección de Malware</h3>
+
+                    <p>
+                        Eliminación de virus en ordenadores y
+                        dispositivos móviles, protección de datos
+                        y auditoría de seguridad.
+                    </p>
+
+                    <img src="img/malware.jpg"
+                        alt="Teléfono móvil infectado por malware mostrando una calavera en pantalla">
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             FORMULARIO DE INCIDENCIAS
+        ========================== -->
+
+        <section id="sollicitud">
+
+            <h2>Solicitud de Asistencia Técnica</h2>
+
+            <p class="texto-introduccion">
+                Completa los siguientes campos para solicitar
+                asistencia técnica.
+            </p>
+
+            <!-- novalidate permite gestionar los errores mediante JavaScript -->
+
+            <form id="form-incidencias" action="#" method="POST" novalidate>
+
+                <!-- Nombre y apellidos -->
+
+                <div class="grupo-formulario">
+
+                    <label for="nom">
+                        Nombre y Apellidos:
+                    </label>
+
+                    <input type="text" id="nom" name="nom" placeholder="Escribe tu nombre y apellidos"
+                        autocomplete="name" aria-describedby="error-nom">
+
+                    <small class="mensaje-error" id="error-nom" aria-live="polite"></small>
+
+                </div>
+
+
+                <!-- Correo electrónico -->
+
+                <div class="grupo-formulario">
+
+                    <label for="correu">
+                        Correo Electrónico:
+                    </label>
+
+                    <input type="email" id="correu" name="correu" placeholder="usuario@taller.com" autocomplete="email"
+                        aria-describedby="error-correu">
+
+                    <small class="mensaje-error" id="error-correu" aria-live="polite"></small>
+
+                </div>
+
+
+                <!-- Descripción de la incidencia -->
+
+                <div class="grupo-formulario">
+
+                    <label for="descripcio">
+                        Descripción de la incidencia:
+                    </label>
+
+                    <textarea id="descripcio" name="descripcio" rows="4" placeholder="Describe el problema..."
+                        aria-describedby="error-descripcio"></textarea>
+
+                    <small class="mensaje-error" id="error-descripcio" aria-live="polite"></small>
+
+                </div>
+
+
+                <!-- Fecha preferida -->
+
+                <div class="grupo-formulario">
+
+                    <label for="fecha">
+                        Fecha preferida de revisión:
+                    </label>
+
+                    <input type="date" id="fecha" name="fecha">
+
+                </div>
+
+
+                <!-- Tipo de dispositivo -->
+
+                <fieldset>
+
+                    <legend>Tipo de Dispositivo o Equipo:</legend>
+
+                    <div class="opciones-equipo">
+
+                        <div class="opcion">
+
+                            <input type="radio" id="pc" name="equipo" value="pc" checked>
+
+                            <label for="pc">
+                                Ordenador / Portátil
+                            </label>
+
+                        </div>
+
+
+                        <div class="opcion">
+
+                            <input type="radio" id="red" name="equipo" value="red">
+
+                            <label for="red">
+                                Red / Switch / Router
+                            </label>
+
+                        </div>
+
+
+                        <div class="opcion">
+
+                            <input type="radio" id="movil" name="equipo" value="movil">
+
+                            <label for="movil">
+                                Smartphone / Tablet
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </fieldset>
+
+
+                <!-- Botón de envío -->
+
+                <div class="contenedor-boton">
+
+                    <button type="submit" id="btn-enviar">
+
+                        Enviar Solicitud
+
+                    </button>
+
+                </div>
+
+
+                <!-- Mensaje general del formulario -->
+
+                <p id="mensaje-resultado" role="status" aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         PIE DE PÁGINA
+    ========================== -->
+
+    <footer>
+
+        <p>
+            &copy; 2026 Taller de Asistencia Técnica Informática.
+            Todos los derechos reservados.
+        </p>
+
+        <p>
+            Licencia del sitio:
+            <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">
+
+                Creative Commons BY 4.0
+
+            </a>
+        </p>
+
+        <address id="contacto">
+
+            Carrer del Taller, 12, 46000 València
+            <br>
+
+            Teléfono: +34 960 00 00 00
+            <br>
+
+            Correo:
+            <a href="mailto:contacto@webtaller.com">
+                contacto@webtaller.com
+            </a>
+
+        </address>
+
+    </footer>
+
+</body>
+
+</html>
