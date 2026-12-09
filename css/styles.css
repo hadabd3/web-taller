@@ -1,3 +1,21 @@
+/* Modo claro: cabecera y pie en morado */
+:root,
+body.light,
+body[data-theme="light"] {
+  --header-bg: purple;
+  --footer-bg: purple;
+}
+
+header,
+.header,
+footer,
+.footer {
+  background-color: purple;
+  color: #ffffff;
+}
+
+
+
 /* =====================================
    1. CONFIGURACIÓN GENERAL
 ===================================== */
